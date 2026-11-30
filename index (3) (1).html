@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bauan Digital Archive | Mga Kuwento ng Nakaraan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Libre+Baskerville:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#2f2117;--brown:#5b3b25;--brown2:#7a5436;--paper:#ead9b7;--paper2:#f4ead2;
+ --gold:#b28a50;--dark:#17110d;--muted:#8b755c;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:#1d140f;color:var(--ink);font-family:'Libre Baskerville',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");z-index:20}
+button,input{font:inherit}.hidden{display:none!important}
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+ radial-gradient(circle at 50% 35%,rgba(145,105,61,.25),transparent 40%),
+ linear-gradient(135deg,#1b120e,#342216 50%,#17100c)}
+.lock-card{width:min(680px,100%);padding:48px 34px;text-align:center;color:var(--paper2);border:1px solid rgba(190,150,90,.5);outline:1px solid rgba(190,150,90,.15);outline-offset:-12px;box-shadow:0 25px 80px #0008;background:linear-gradient(145deg,#3b2619e8,#1f140de8)}
+.seal{width:92px;height:92px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 24px;font-family:UnifrakturCook;font-size:35px;color:var(--gold)}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#caa96d;font-size:11px}.lock h1{font-family:Cinzel,serif;letter-spacing:2px;font-size:clamp(28px,6vw,54px);margin:15px 0 12px}.lock p{color:#d6c4a2;line-height:1.8}
+.form{display:grid;gap:12px;text-align:left;max-width:430px;margin:28px auto 0}.form label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c7ad82}.form input{background:#f0e3c8;color:var(--ink);border:1px solid #9e7c4e;padding:14px 15px;outline:none}.form input:focus{box-shadow:0 0 0 3px #b28a5030}
+.enter{margin-top:8px;border:1px solid #d0ad70;background:#a77d43;color:#fff8e8;padding:15px 20px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s}.enter:hover{background:#bf9558;transform:translateY(-1px)}
+.error{color:#dca08a;font-size:12px;min-height:17px;text-align:center}
+.archive{background:var(--paper);min-height:100vh}.topbar{position:sticky;top:0;z-index:10;background:#2a1a11eF;border-bottom:1px solid #a77d4355;color:#e9d7b1;display:flex;justify-content:space-between;align-items:center;padding:12px 6vw;backdrop-filter:blur(8px)}.brand{font-family:Cinzel;font-size:13px;letter-spacing:2px}.topnav{display:flex;gap:16px}.topnav a{color:#ddc69b;text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:1.5px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:90px 24px;position:relative;overflow:hidden;background:
+linear-gradient(#24170ecc,#24170e99),radial-gradient(circle at 50% 35%,#a47a42 0,#4b2f1b 45%,#1d130e 100%);color:#f3e5c7}
+.hero:after{content:"BAUAN • BATANGAS • PHILIPPINES";position:absolute;bottom:30px;letter-spacing:7px;font-size:10px;color:#c7a66d}
+.hero-inner{max-width:1000px}.eyebrow{letter-spacing:7px;font-size:11px;color:#caa96d;text-transform:uppercase}.hero h1{font-family:Cinzel;font-size:clamp(45px,10vw,105px);line-height:.9;margin:25px 0 18px;text-shadow:0 8px 25px #0008}.hero .sub{font-family:UnifrakturCook;font-size:28px;color:#d6b77e}.hero p{max-width:720px;margin:25px auto;line-height:1.9;color:#e0cfad}.scroll{display:inline-block;margin-top:24px;padding:12px 20px;border:1px solid #c49b5f;color:#ead7b0;text-decoration:none;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+section{padding:90px 7vw}.intro{background:var(--paper2);text-align:center}.intro h2,.archive-section h2{font-family:Cinzel;font-size:clamp(25px,4vw,42px);margin:10px 0}.ornament{color:var(--gold);letter-spacing:8px}.intro p{max-width:850px;margin:24px auto;line-height:2;color:#4e3b28}.quote{max-width:800px;margin:40px auto 0;border-top:1px solid #a77d43;border-bottom:1px solid #a77d43;padding:22px;font-style:italic;color:#6a4b30}
+.archive-section{background:#d9c49c}.archive-head{display:flex;gap:20px;justify-content:space-between;align-items:end;max-width:1250px;margin:auto}.archive-head p{max-width:600px;line-height:1.8;color:#624a32}.search{width:260px;max-width:100%;background:#f3e7ce;border:1px solid #a77d43;padding:13px;color:var(--ink)}
+.grid{max-width:1250px;margin:40px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.card{background:#f0e2c4;border:1px solid #a77d4360;box-shadow:0 8px 25px #4c321c22;cursor:pointer;transition:.2s;position:relative}.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #4c321c38}.thumb{height:190px;background:linear-gradient(135deg,#5b3b25,#a47c4d);display:grid;place-items:center;color:#e7d1a6;text-align:center;padding:20px;font-family:Cinzel;font-size:13px;letter-spacing:1px}.card-body{padding:19px}.num{font-size:10px;color:#9a7140;letter-spacing:2px}.card h3{font-family:Cinzel;font-size:18px;margin:8px 0}.meta{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#866b4e}.card p{font-size:12px;line-height:1.7;color:#634d37}
+.footer{background:#21150f;color:#d7c49e;text-align:center;padding:45px 20px}.footer h3{font-family:Cinzel;letter-spacing:2px}.footer p{font-size:11px;line-height:1.8;color:#aa9575}.sources{max-width:900px;margin:auto}
+.modal{position:fixed;inset:0;background:#120c09dd;z-index:50;display:none;padding:25px;overflow:auto}.modal.show{display:block}.modal-card{max-width:920px;margin:40px auto;background:var(--paper2);border:1px solid #a77d43;box-shadow:0 30px 90px #0008;position:relative}.close{position:absolute;right:12px;top:12px;width:42px;height:42px;border:1px solid #a77d43;background:#3b281b;color:#ecd9b2;font-size:22px;cursor:pointer}.modal-image{height:310px;background:linear-gradient(135deg,#4d301d,#a67c4a);display:grid;place-items:center;text-align:center;color:#ead5ad;font-family:Cinzel;letter-spacing:1px;padding:30px}.modal-content{padding:35px 40px}.modal-content .num{font-size:11px}.modal-content h2{font-family:Cinzel;font-size:34px;margin:8px 0}.date{color:#936c3f;font-size:12px;letter-spacing:2px;text-transform:uppercase}.history{font-size:14px;line-height:2;color:#4e3b28}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}.fact{border:1px solid #b58b55;padding:14px;background:#ead8b7}.fact b{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#86633e;margin-bottom:6px}.fact span{font-size:12px}.note{font-size:10px;color:#7d674e;border-top:1px solid #b58b55;padding-top:18px;line-height:1.8}
+@media(max-width:700px){.topnav{display:none}.archive-head{display:block}.search{width:100%;margin-top:15px}.facts{grid-template-columns:1fr}.modal-content{padding:25px 20px}.modal-image{height:230px}.hero h1{font-size:54px}}
+</style>
+<style>
+.hero{isolation:isolate}.hero-inner{position:relative;z-index:2}
+.hero-map{position:absolute;inset:0;opacity:.18;pointer-events:none}
+.map-ring{position:absolute;border:1px solid #d2b078;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%)}
+.r1{width:70vw;height:70vw;max-width:800px;max-height:800px}.r2{width:45vw;height:45vw;max-width:520px;max-height:520px}
+.map-line{position:absolute;width:70%;height:1px;background:#d2b078;left:15%;top:48%;transform:rotate(-17deg)}
+.map-label{position:absolute;font-family:Cinzel;letter-spacing:5px;font-size:10px;color:#d2b078}
+.ml1{left:24%;top:39%}.ml2{right:23%;bottom:37%}
+
+.edit-btn{border:1px solid #c49b5f;background:#5b3b25;color:#f3e5c7;padding:8px 11px;font-size:10px;letter-spacing:1.2px;cursor:pointer}.edit-btn:hover{background:#8a6038}
+.editor{position:fixed;inset:0;background:#120c09ee;z-index:80;display:none;padding:20px;overflow:auto}.editor.show{display:block}.editor-card{max-width:1100px;margin:20px auto;background:#f4ead2;border:1px solid #a77d43;box-shadow:0 30px 90px #0009}.editor-head{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#2a1a11;color:#ead7b1;padding:18px 22px}.editor-head h2{font-family:Cinzel;margin:0;font-size:20px}.editor-close{border:1px solid #a77d43;background:#3b281b;color:#ecd9b2;width:40px;height:40px;font-size:22px;cursor:pointer}.editor-body{padding:25px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.editor-field{display:grid;gap:7px}.editor-field.full{grid-column:1/-1}.editor-field label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#755534}.editor-field input,.editor-field textarea,.editor-field select{width:100%;padding:11px;border:1px solid #b58b55;background:#fff8e8;color:#382619;font-family:inherit}.editor-field textarea{min-height:140px;resize:vertical;line-height:1.6}.editor-image{display:grid;grid-template-columns:190px 1fr;gap:15px;align-items:start}.editor-preview{height:150px;background:#8b6a47 center/cover no-repeat;border:1px solid #b58b55;display:grid;place-items:center;color:#f6e6c4;font-size:10px;text-align:center}.editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid #b58b55}.editor-actions button{border:1px solid #9d7545;background:#6f4a2e;color:#fff4df;padding:11px 15px;cursor:pointer}.editor-actions button.secondary{background:#e5d2ac;color:#4b3422}.editor-help{font-size:11px;line-height:1.7;color:#72583d;margin:0 0 18px}.editor-list{margin-top:25px;border-top:1px solid #b58b55;padding-top:18px}.editor-list select{width:100%;padding:10px;background:#fff8e8;border:1px solid #b58b55}.saved-msg{font-size:11px;color:#5d754d;min-height:16px;margin-top:8px}
+@media(max-width:700px){.editor-grid{grid-template-columns:1fr}.editor-field.full{grid-column:auto}.editor-image{grid-template-columns:1fr}.topnav .edit-btn{font-size:9px}}
+</style>
+</head>
+<body>
+
+<div id="lock" class="lock">
+ <div class="lock-card">
+  <div class="seal">B</div>
+  <div class="kicker">A Digital Heritage Project</div>
+  <h1>BAUAN ARCHIVE</h1>
+  <div class="sub">Mga Kuwento ng Nakaraan</div>
+  <p>Before entering the archive, leave your name and age below. Your details are used only for this entrance experience and are not stored.</p>
+  <div class="form">
+   <label for="visitor">Visitor's Name</label><input id="visitor" type="text" placeholder="Enter your name">
+   <label for="age">Age</label><input id="age" type="number" min="1" max="120" placeholder="Enter your age">
+   <div id="error" class="error"></div>
+   <button class="enter" onclick="enterArchive()">Unlock the Archive →</button>
+  </div>
+ </div>
+</div>
+
+<div id="site" class="archive hidden">
+<nav class="topbar">
+ <div class="brand">BAUAN DIGITAL ARCHIVE</div>
+ <div class="topnav"><a href="#about">About</a><a href="#archive">Archive</a><a href="#sources">Sources</a><button class="edit-btn" onclick="openEditor()">✎ EDIT ARCHIVE</button></div>
+</nav>
+
+<header class="hero">
+ <div class="hero-map" aria-hidden="true">
+  <div class="map-ring r1"></div><div class="map-ring r2"></div><div class="map-line l1"></div>
+  <div class="map-label ml1">BAUAN</div><div class="map-label ml2">BATANGAS</div>
+ </div>
+ <div class="hero-inner">
+  <div class="eyebrow">A Heritage Project • Bauan, Batangas</div>
+  <h1>BAUAN</h1>
+  <div class="sub">Mga Kuwento ng Nakaraan</div>
+  <p>Enter a digital collection of places, structures, and historically documented locations connected to the story of Bauan—where old stones, streets, buildings, and memories become chapters of one town's history.</p>
+  <a class="scroll" href="#about">Begin the Journey</a>
+ </div>
+</header>
+
+<section id="about" class="intro">
+ <div class="ornament">✦ ✦ ✦</div>
+ <h2>Why This Archive Exists</h2>
+ <p>Every place has a story. Some stories are written in books; others remain in churches, old buildings, former town sites, public spaces, and places remembered by generations. This archive was created to bring those stories closer to today's visitors—especially young people who may know a place by sight without knowing what happened there before.</p>
+ <p>Bauan's history reaches back to the late sixteenth century and includes changes in settlement, faith, education, public life, disasters, war, and rebuilding. The archive therefore treats heritage not simply as “old buildings,” but as physical places and documented locations that help explain how a community became what it is today.</p>
+ <div class="quote">“Kapag pinangalagaan natin ang isang makasaysayang lugar, hindi lang bato at gusali ang iniingatan natin—iniingatan natin ang kuwentong nagbigay rito ng kahulugan.”</div>
+</section>
+
+<section id="archive" class="archive-section">
+ <div class="archive-head">
+  <div><div class="ornament">✦ ✦</div><h2>Explore the Archive</h2><p>Each entry opens a longer historical profile. Some are surviving landmarks; others are historically documented sites or areas whose importance comes from what happened there.</p></div>
+  <input id="search" class="search" oninput="render()" placeholder="Search the archive...">
+ </div>
+ <div id="grid" class="grid"></div>
+</section>
+
+<footer id="sources" class="footer">
+ <h3>Sources & Historical Note</h3>
+ <div class="sources">
+ <p>This school project uses historical references from the Municipality of Bauan and the National Historical Commission of the Philippines (NHCP). The NHCP explains that its National Registry documents historically significant sites, structures, monuments, landmarks, and related properties.</p>
+ <p>For classroom use, entries should be checked against local records, interviews, photographs, and teacher-approved references before final submission—especially for locations that are not individually listed in the NHCP registry.</p>
+ <p>Photo note: The featured Bauan Church image is from Wikimedia Commons and is displayed with attribution to its source. Archive cards now use available Bauan photo references from Wikimedia Commons; for vanished or historical-only sites, contextual photos are clearly treated as references rather than proof that the original structure survives.</p>
+ <p>© 2026 Bauan Digital Archive • School Project</p>
+ </div>
+</footer>
+</div>
+
+<div id="editor" class="editor" onclick="if(event.target===this)closeEditor()">
+ <div class="editor-card">
+  <div class="editor-head"><h2>EDIT BAUAN DIGITAL ARCHIVE</h2><button class="editor-close" onclick="closeEditor()">×</button></div>
+  <div class="editor-body">
+   <p class="editor-help">You can edit the title, description, historical details, location, date, period, note, and picture of every archive entry. Changes are saved in this browser. To move the edited version to another computer, use <b>Download Edited Website</b> after saving.</p>
+   <div class="editor-list"><label class="editor-field"><span>Select an archive entry</span><select id="editEntry" onchange="loadEditorEntry()"></select></label></div>
+   <div class="editor-grid" style="margin-top:18px">
+    <div class="editor-field"><label>Title</label><input id="editTitle"></div>
+    <div class="editor-field"><label>Type</label><input id="editType"></div>
+    <div class="editor-field"><label>Place</label><input id="editPlace"></div>
+    <div class="editor-field"><label>Date</label><input id="editDate"></div>
+    <div class="editor-field"><label>Period</label><input id="editPeriod"></div>
+    <div class="editor-field"><label>Tag</label><input id="editTag"></div>
+    <div class="editor-field full"><label>Historical definition / description</label><textarea id="editHistory"></textarea></div>
+    <div class="editor-field full"><label>Archive note</label><textarea id="editNote"></textarea></div>
+    <div class="editor-field full"><label>Picture</label>
+      <div class="editor-image"><div id="editPreview" class="editor-preview">NO IMAGE</div><div>
+       <input id="editImageFile" type="file" accept="image/*" onchange="previewEditorImage(event)">
+       <div style="height:8px"></div><input id="editImageUrl" placeholder="Or paste an image URL" onchange="setEditorUrlPreview()">
+       <p class="editor-help">Tip: upload a JPG/PNG from your computer. It will be stored inside the editable website when you download the edited version.</p>
+      </div></div>
+    </div>
+   </div>
+   <div class="editor-actions"><button onclick="saveEditorEntry()">✓ Save Changes</button><button class="secondary" onclick="resetCurrentEntry()">Reset This Entry</button><button onclick="downloadEditedWebsite()">⬇ Download Edited Website</button><button class="secondary" onclick="clearAllEdits()">Clear Saved Edits</button></div>
+   <div id="savedMsg" class="saved-msg"></div>
+  </div>
+ </div>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-card">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalImage" class="modal-image"></div>
+  <div class="modal-content">
+   <div id="modalNum" class="num"></div><h2 id="modalTitle"></h2><div id="modalDate" class="date"></div>
+   <div class="facts"><div class="fact"><b>Type</b><span id="modalType"></span></div><div class="fact"><b>Place</b><span id="modalPlace"></span></div><div class="fact"><b>Period</b><span id="modalPeriod"></span></div></div>
+   <div id="modalHistory" class="history"></div>
+   <p class="note" id="modalNote"></p>
+  </div>
+ </div>
+</div>
+
+<script>
+const entries = [
+{t:"Church of Bauan",type:"Historic church",place:"Bauan, Batangas",date:"Historical marker • 1939",period:"1596–20th century",h:"The parish of Bauan was administered by the Augustinians from 1596 until the end of the nineteenth century. A church was built in the eighteenth century and later remodeled and improved. The structure was destroyed by fire on July 13, 1928. The church is also associated with Fr. Manuel María Blanco, the noted botanist who served as pastor from 1816 to 1828 and encouraged local weaving and dyeing industries. A museum of natural history and a library of rare books associated with Fr. Felipe Bravo were also lost during the 1898 insurrection.",note:"This is an officially marked historical property in the NHCP registry. Verify the current church image and present-day details locally before publication.",tag:"NHCP documented"},
+{t:"Pinagtayuan ng Unang Simbahan ng Bauan",type:"Historical site",place:"Santa Teresita (Old Bauan)",date:"Historical marker • 17 May 2000",period:"1590–1692",h:"The first Augustinian church community associated with Bauan was established at a place called Lumang Bauan, now within Santa Teresita, in 1590 as a visita of Taal. It became an independent parish in 1596. A stone church and convent were later built. Repeated flooding caused by rising water from Lake Bombon/Taal led the community to leave the site. The church was moved to Monte de Durungao in 1662, then to Lonal in 1671, and finally to its present location in Tolosan in 1692.",note:"The NHCP registry identifies this as a Level II historical marker. It is a site of historical relocation rather than a surviving church building.",tag:"NHCP documented"},
+{t:"Lumang Bauan",type:"Former town site",place:"Santa Teresita area",date:"Documented in early town history",period:"16th–17th century",h:"Lumang Bauan refers to the early settlement area where the first organized parish community connected with Bauan was established. Its importance lies in showing that the present-day town center was not always the center of the community. Flooding and environmental conditions around Lake Bombon/Taal contributed to later relocation, leaving the former settlement as an important chapter in Bauan's spatial history.",note:"Historical area; use archival maps, local interviews, and teacher-approved references to identify the exact present-day location.",tag:"Historical context"},
+{t:"Monte de Durungao",type:"Former settlement site",place:"Historical Bauan",date:"Relocation recorded • 1662",period:"17th century",h:"After leaving the first settlement at Lumang Bauan, the church community moved to Monte de Durungao in 1662. This move forms part of the larger story of how Bauan repeatedly adapted its settlement to environmental conditions. Although the site is not presented here as a surviving monument, it is significant because its name appears in the documented sequence of Bauan's historical relocations.",note:"Historical location, not necessarily a standing landmark. Confirm exact location with local historical sources.",tag:"Historical context"},
+{t:"Lonal",type:"Former settlement site",place:"Historical Bauan",date:"Relocation recorded • 1671",period:"17th century",h:"Lonal became another stage in the movement of Bauan's early town and church community. The documented sequence places the community here after Monte de Durungao and before the eventual transfer to Tolosan. Its value as a heritage entry is therefore geographical and historical: it helps visitors visualize that today's Bauan emerged through several stages of relocation and rebuilding.",note:"Historical location. Exact modern identification should be checked against local records.",tag:"Historical context"},
+{t:"Tolosan",type:"Historic town-site location",place:"Present-day Bauan area",date:"Relocation recorded • 1692",period:"Late 17th century",h:"The historical account places the final relocation of the church community at Tolosan in 1692. The move is important because it connects the town's present historical identity with a much longer process of settlement change. In a digital archive, Tolosan represents a chapter that might otherwise disappear from everyday memory because its significance is tied to the history of where the community moved.",note:"Historical location in the documented relocation sequence; distinguish the historical site from any modern place using it as a name.",tag:"Historical context"},
+{t:"Bauan Church Fire Site / 1928 Fire",type:"Historic event location",place:"Bauan",date:"13 July 1928",period:"American-period Bauan",h:"The church was destroyed by fire on July 13, 1928, according to the NHCP historical marker. The event became a major turning point in the story of the parish and explains why the present appearance of the church should not be read as the uninterrupted survival of the eighteenth-century structure. For an archive, the fire is a reminder that heritage also includes moments of loss and rebuilding.",note:"Event-based heritage entry anchored by the NHCP record for the Church of Bauan.",tag:"NHCP documented"},
+{t:"Pansol Spring",type:"Historic public amenity",place:"Bauan",date:"Development noted • 1907",period:"Early 20th century",h:"Pansol Spring is associated with the development of public facilities and community life in Bauan during the early twentieth century. Local historical accounts identify its development in 1907. Water sources such as this were not merely physical features; they could become important places in everyday life, especially before modern water systems reached communities.",note:"Use a current local photograph and municipal documentation for present-day status.",tag:"Local history"},
+{t:"Gabaldon School Building",type:"Historic school heritage",place:"Bauan",date:"School building • 1920",period:"Early 20th century",h:"Bauan's historical account notes the development of a Gabaldon school building in 1920. Gabaldon schoolhouses are associated with the American-era expansion of public education in the Philippines. In Bauan, the school building represents the growth of formal education and the changing role of civic architecture in community life.",note:"Confirm the exact surviving building, current use, and architectural details with the school/local records before final publication.",tag:"Local history"},
+{t:"Bauan Public Market Site",type:"Civic/commercial heritage",place:"Bauan town center",date:"Public market noted • 1924",period:"Early 20th century",h:"The historical development of Bauan included the establishment of a public market in 1924. Markets were important community spaces where agriculture, trade, transportation, and social life met. Even when an original market structure no longer survives in its former form, the historic market location can help explain how commerce shaped the growth of the town.",note:"Historical area. A current photograph should be captioned with the modern site's identity rather than implying the original structure survives.",tag:"Local history"},
+{t:"Aplaya",type:"Historic coastal district",place:"Bauan waterfront",date:"Historic community area",period:"Spanish–modern periods",h:"Aplaya is part of Bauan's long relationship with the water. Its historical significance is connected with movement, trade, settlement, and defense. Historical accounts of Bauan mention an Aplaya fort in the eighteenth century, showing that the waterfront was not simply a scenic edge of town but part of the community's strategic and economic life.",note:"Use local records to identify which surviving features, if any, belong to the historic Aplaya period.",tag:"Historical context"},
+{t:"Aplaya Fort Site",type:"Former defensive site",place:"Aplaya, Bauan",date:"Fort noted • 1775",period:"18th century",h:"Bauan's historical account records a fort at Aplaya in 1775. The fort reflects the defensive concerns of communities living along the Batangas coast during the Spanish colonial period. Its inclusion in the archive shows why a place can remain historically significant even when the original defensive structure is no longer standing.",note:"Former site; do not present modern structures as the original fort without documentary evidence.",tag:"Local history"},
+{t:"Bauan Waterfront / Port Heritage",type:"Maritime heritage area",place:"Bauan coastal area",date:"Long-term local history",period:"Colonial to modern periods",h:"The waterfront forms part of Bauan's connection to transportation, fishing, trade, and movement between communities. Coastal places often preserve layers of history that are easy to overlook because their importance comes from repeated everyday use rather than a single surviving monument.",note:"This is a heritage-area entry. Add locally verified photographs, oral history, or archival material to make the profile more specific.",tag:"Heritage area"},
+{t:"Bauan Town Plaza",type:"Civic heritage space",place:"Town center",date:"Historic civic landscape",period:"19th–20th century",h:"Town plazas in Philippine municipalities historically functioned as shared civic spaces near churches, government buildings, markets, and other public institutions. Bauan's town center likewise developed as a place where religious, civic, commercial, and social activities intersected. Its value lies in the continuity of community life associated with the town center.",note:"Treat this as a civic heritage landscape unless a specific structure is separately documented.",tag:"Heritage area"},
+{t:"Bauan Municipal Civic Center",type:"Civic heritage",place:"Bauan town center",date:"Historic civic development",period:"19th–20th century",h:"The municipal center represents the civic side of Bauan's history: local administration, public services, community decision-making, and the physical growth of the town. Government spaces changed as the municipality modernized, but their location and role can help visitors understand how civic life developed alongside the parish and market.",note:"Use current municipal records to identify which buildings are historically significant and which are newer replacements.",tag:"Heritage area"},
+{t:"Old Bauan Settlement Route",type:"Historical landscape",place:"Bauan–Santa Teresita historical area",date:"Relocation corridor",period:"1590–1692",h:"The story of Bauan cannot be understood through one building alone. The sequence from Lumang Bauan to Durungao, Lonal, and Tolosan forms a historical landscape—a chain of places showing how the community moved and adapted. This route is useful as a digital map layer for students studying the changing geography of the town.",note:"A proposed educational route based on documented historical relocations; exact modern route should be mapped locally.",tag:"Archive route"},
+{t:"Bauan Ancestral-House Heritage",type:"Residential heritage",place:"Selected old residential areas",date:"Varies by house",period:"19th–20th century",h:"Older residential structures can preserve clues about family life, craftsmanship, local materials, and social status. Instead of treating every old-looking house as officially historic, this archive groups residential heritage as a category and encourages documentation of houses whose owners and records confirm their age and significance.",note:"Individual houses should be added only after owner permission and historical verification.",tag:"Research category"},
+{t:"Bauan Weaving Heritage",type:"Intangible/cultural heritage",place:"Bauan community",date:"19th-century tradition documented",period:"19th century onward",h:"The NHCP marker for the Church of Bauan notes that Fr. Manuel María Blanco, pastor from 1816 to 1828, gave great impetus to home industries of weaving and dyeing. This connects Bauan's history not only to buildings but also to skills, work, and household industries that shaped community life.",note:"Cultural heritage entry. Add interviews or local documentation when available.",tag:"NHCP documented"},
+{t:"Bauan Natural-History Collection Memory",type:"Lost heritage / cultural memory",place:"Former Bauan church complex",date:"Lost during 1898 conflict",period:"19th century",h:"The historical marker of the Church of Bauan records that a museum of natural history and a library of rare books collected by Fr. Felipe Bravo were destroyed during the insurrection of 1898. This entry represents a different kind of heritage: collections that no longer survive but remain historically meaningful because their loss is documented.",note:"A memory-of-place entry based on the NHCP church marker.",tag:"NHCP documented"},
+{t:"Fr. Blanco and the Bauan Parish",type:"Historical association",place:"Bauan parish",date:"1816–1828",period:"19th century",h:"Fr. Manuel María Blanco served as pastor of Bauan from 1816 to 1828. He is remembered in the NHCP church marker not only for his religious work but also for encouraging local weaving and dyeing. His connection with Bauan demonstrates how individuals can become part of a site's historical significance through the work they carried out in the community.",note:"Person-associated heritage entry; it should not be mistaken for a separate surviving monument.",tag:"NHCP documented"},
+{t:"Fr. Felipe Bravo Collection Memory",type:"Historical association",place:"Bauan church complex",date:"19th century",period:"Spanish colonial period",h:"Fr. Felipe Bravo is connected with the museum of natural history and rare-book library that were once associated with the Bauan church complex. Their destruction in 1898 means the collection itself is gone, but the record preserves a glimpse of intellectual and cultural life in the community before the turn of the twentieth century.",note:"Based on the NHCP Church of Bauan marker.",tag:"NHCP documented"},
+{t:"World War II Bauan Memory Sites",type:"Wartime heritage category",place:"Bauan",date:"1945",period:"World War II",h:"The final years of the Second World War left painful memories in Bauan. Wartime heritage includes places connected with civilian suffering, resistance, evacuation, survival, and remembrance. This archive category should be populated with specific, locally verified sites rather than invented locations, and should be presented respectfully because these are memories of real people and families.",note:"Add exact sites only after verification with local historical sources or community testimony.",tag:"Research category"},
+{t:"Dambana ng mga Bayani",type:"Memorial heritage",place:"Bauan",date:"Wartime remembrance",period:"World War II",h:"The Dambana ng mga Bayani is associated with Bauan's remembrance of civilians affected by wartime violence. The memorial belongs in a local history archive because monuments and memorials help communities remember loss, honor victims, and teach later generations about the consequences of war.",note:"Confirm current memorial details, inscription, and photograph locally before final submission.",tag:"Memorial"},
+{t:"Bauan Heritage: From Past to Present",type:"Living heritage landscape",place:"Municipality of Bauan",date:"Ongoing",period:"1590s–present",h:"The most important heritage place is sometimes the town itself. Bauan's present streets and communities sit over layers of earlier settlement, parish life, education, commerce, conflict, and rebuilding. This final archive entry brings the separate stories together: heritage is not frozen in the past—it continues through the people who live, remember, and care for the community today.",note:"Use this as the closing chapter of the digital archive.",tag:"Living heritage"},
+];
+
+
+// Photo references (Wikimedia Commons). Exact site photos are used where available;
+// contextual photos are used for historical locations whose original structures no longer survive.
+const photoMap = {
+  "Church of Bauan":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan_Church_front_(Kapitan_Ponso,_Bauan,_Batangas;_11-02-2024).jpg",
+  "Pinagtayuan ng Unang Simbahan ng Bauan":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_18.JPG",
+  "Lumang Bauan":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_18.JPG",
+  "Monte de Durungao":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9499_01.JPG",
+  "Lonal":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9499_02.JPG",
+  "Tolosan":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9512_09.JPG",
+  "Bauan Church Fire Site / 1928 Fire":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Church_of_Bauan_Historical_Marker,_Batangas.jpg",
+  "Pansol Spring":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_07.JPG",
+  "Gabaldon School Building":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan_East_Central_School,_Batangas,_Nov_2025.jpg",
+  "Bauan Public Market Site":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9499_01.JPG",
+  "Aplaya":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_15.JPG",
+  "Aplaya Fort Site":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_15.JPG",
+  "Bauan Waterfront / Port Heritage":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_07.JPG",
+  "Bauan Town Plaza":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Plaza_Orense,_Bauan,_Batangas,_Nov_2025_(1).jpg",
+  "Bauan Municipal Civic Center":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan_Municipal_Hall,_Batangas,_Nov_2025_(1).jpg",
+  "Old Bauan Settlement Route":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9524_18.JPG",
+  "Bauan Ancestral-House Heritage":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9499_01.JPG",
+  "Bauan Weaving Heritage":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan,Batangasjf9512_15.JPG",
+  "Bauan Natural-History Collection Memory":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Church_of_Bauan_Historical_Marker,_Batangas.jpg",
+  "Fr. Blanco and the Bauan Parish":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Church_of_Bauan_Historical_Marker,_Batangas.jpg",
+  "Fr. Felipe Bravo Collection Memory":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Church_of_Bauan_Historical_Marker,_Batangas.jpg",
+  "World War II Bauan Memory Sites":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bonifacio_Monument,_Bauan,_Batangas,_Nov_2025_(1).jpg",
+  "Dambana ng mga Bayani":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bonifacio_Monument,_Bauan,_Batangas,_Nov_2025_(1).jpg",
+  "Bauan Heritage: From Past to Present":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bauan_Town_Proper,_Batangas,_Nov_2025_(1).jpg"
+};
+
+const originalEntries = JSON.parse(JSON.stringify(entries));
+const originalPhotoMap = JSON.parse(JSON.stringify(photoMap));
+const savedEdits = JSON.parse(localStorage.getItem("bauanArchiveEdits") || "{}") || {};
+if(window.BAUAN_OVERRIDES){ Object.assign(savedEdits, window.BAUAN_OVERRIDES); }
+for(const [k,v] of Object.entries(savedEdits)){
+  if(entries[k]) Object.assign(entries[k], v.entry || {});
+  if(v.image) photoMap[entries[k]?.t || originalEntries[k]?.t] = v.image;
+}
+function persistEdits(){ localStorage.setItem("bauanArchiveEdits", JSON.stringify(savedEdits)); }
+function currentImage(i){ return photoMap[entries[i].t] || ""; }
+
+function enterArchive(){
+ const name=document.getElementById('visitor').value.trim(), age=document.getElementById('age').value;
+ const err=document.getElementById('error');
+ if(!name||!age){err.textContent="Please enter your name and age to unlock the archive.";return}
+ if(age<1||age>120){err.textContent="Please enter a valid age.";return}
+ localStorage.setItem("bauanVisitor",name);
+ document.getElementById('lock').classList.add('hidden');
+ document.getElementById('site').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const grid=document.getElementById('grid');
+ grid.innerHTML=entries.map((e,i)=>({e,i})).filter(x=>(x.e.t+" "+x.e.type+" "+x.e.place+" "+x.e.h).toLowerCase().includes(q)).map(({e,i})=>`
+ <article class="card" onclick="openModal(${i})">
+  <div class="thumb" style="background-image:linear-gradient(#24170e33,#24170e33),url('${photoMap[e.t] || ''}');background-size:cover;background-position:center;">${currentImage(i) ? "" : "ARCHIVE IMAGE"}</div>
+  <div class="card-body"><div class="num">ENTRY ${String(i+1).padStart(2,'0')}</div><h3>${e.t}</h3><div class="meta">${e.type} • ${e.date}</div><p>${e.h.slice(0,145)}...</p></div>
+ </article>`).join('');
+}
+function openModal(i){
+ const e=entries[i];
+ document.getElementById('modalNum').textContent="ARCHIVE ENTRY "+String(i+1).padStart(2,'0');
+ document.getElementById('modalTitle').textContent=e.t;
+ document.getElementById('modalDate').textContent=e.date;
+ document.getElementById('modalType').textContent=e.type;
+ document.getElementById('modalPlace').textContent=e.place;
+ document.getElementById('modalPeriod').textContent=e.period;
+ document.getElementById('modalHistory').innerHTML="<p>"+e.h+"</p>";
+ document.getElementById('modalNote').textContent=e.note;
+ document.getElementById('modalImage').style.backgroundImage = currentImage(i) ? "linear-gradient(#24170e33,#24170e33),url('"+currentImage(i)+"')" : "";
+ document.getElementById('modalImage').style.backgroundSize = "cover";
+ document.getElementById('modalImage').style.backgroundPosition = "center";
+ document.getElementById('modalImage').innerHTML=currentImage(i) ? "<span style='text-shadow:0 2px 12px #000'>PHOTO REFERENCE</span>" : "PHOTO OF "+e.t.toUpperCase();
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==="Escape"){closeModal();closeEditor()}});
+let editorImageData="";
+function openEditor(){
+ const sel=document.getElementById("editEntry"); sel.innerHTML=entries.map((e,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} — ${e.t}</option>`).join('');
+ sel.value=0; loadEditorEntry(); document.getElementById("editor").classList.add("show");
+}
+function closeEditor(){document.getElementById("editor").classList.remove("show")}
+function loadEditorEntry(){
+ const i=Number(document.getElementById("editEntry").value),e=entries[i]; editorImageData=currentImage(i);
+ editTitle.value=e.t;editType.value=e.type;editPlace.value=e.place;editDate.value=e.date;editPeriod.value=e.period;editTag.value=e.tag||"";editHistory.value=e.h;editNote.value=e.note||"";editImageUrl.value=editorImageData.startsWith('data:')?'':editorImageData;setPreview(editorImageData);
+}
+function setPreview(src){editPreview.style.backgroundImage=src?`url("${src}")`:"none";editPreview.textContent=src?"":"NO IMAGE"}
+function previewEditorImage(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{editorImageData=r.result;editImageUrl.value="";setPreview(editorImageData)};r.readAsDataURL(f)}
+function setEditorUrlPreview(){const u=editImageUrl.value.trim();if(u){editorImageData=u;setPreview(u)}}
+function saveEditorEntry(){
+ const i=Number(editEntry.value),oldTitle=entries[i].t;
+ const updated={t:editTitle.value.trim()||oldTitle,type:editType.value.trim(),place:editPlace.value.trim(),date:editDate.value.trim(),period:editPeriod.value.trim(),tag:editTag.value.trim(),h:editHistory.value.trim(),note:editNote.value.trim()};
+ entries[i]=updated;
+ if(oldTitle!==updated.t && photoMap[oldTitle]){photoMap[updated.t]=photoMap[oldTitle];delete photoMap[oldTitle]}
+ if(editorImageData) photoMap[updated.t]=editorImageData;
+ savedEdits[i]={entry:updated,image:photoMap[updated.t]||""};persistEdits();
+ const msg=document.getElementById("savedMsg");msg.textContent="Changes saved ✓";render();setTimeout(()=>msg.textContent="",1800);
+}
+function resetCurrentEntry(){const i=Number(editEntry.value),o=originalEntries[i];entries[i]=JSON.parse(JSON.stringify(o));delete savedEdits[i];photoMap[o.t]=originalPhotoMap[o.t]||"";persistEdits();loadEditorEntry();render()}
+function clearAllEdits(){if(!confirm("Clear all saved edits in this browser?"))return;localStorage.removeItem("bauanArchiveEdits");location.reload()}
+function downloadEditedWebsite(){
+ const overrides={};Object.keys(savedEdits).forEach(k=>overrides[k]=savedEdits[k]);
+ const html=document.documentElement.outerHTML;
+ const injected='<script>window.BAUAN_OVERRIDES='+JSON.stringify(overrides).replace(/<\/script/gi,'<\\/script')+';<\/script>\n';
+ const out=html.replace('<script>\nconst entries = [',injected+'<script>\nconst entries = [');
+ const blob=new Blob([out],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Bauan_Digital_Archive_Editable.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+if(localStorage.getItem("bauanVisitor")){ /* keep the lock on fresh demo loads for the school presentation */ }
+render();
+</script>
+<div style="max-width:1100px;margin:25px auto 50px;padding:0 24px;color:#8d7355;font-size:10px;line-height:1.8;text-align:center;border-top:1px solid #b58b55;padding-top:18px;">PHOTO REFERENCES: Wikimedia Commons. Individual images retain their original Creative Commons or public-domain licensing and attribution requirements. Exact-site photos are used where available; contextual images are labeled as references for historical-only entries.</div>
+</body>
+</html>
